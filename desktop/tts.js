@@ -21,6 +21,7 @@ const LEXICON = {
   lathan: 'lˈAθən', // children's names, said the way the family says them (as in tools/voice/make_voice.py)
   ow: 'ˈW', kiko: 'kˈikO', ackee: 'ˈæki', callaloo: 'kˈæləlˌu', jamaica: 'ʤəmˈAkə', patois: 'pˈætwɑ', maths: 'mˈæθs',
   zed: 'zˈɛd', 'yo-yo': 'jˈOjˌO', ochi: 'ˈOʧi',
+  jaden: 'ʤˈAdən', shanice: 'ʃənˈis', kemar: 'kimˈɑɹ', malik: 'məlˈik', "aaliyah's": 'əlˈiəz', // test-practice stories
 };
 const VOWEL = 'aeiouæɑɒɔəɛɜɪʊʌAIOWYᵊ';
 
@@ -39,6 +40,7 @@ function speakable(text) {
   return String(text)
     .replace(/[\u{1F000}-\u{1FAFF}☀-➿⬀-⯿️‍⃣]/gu, ' ')
     .replace(/&/g, ' and ').replace(/_/g, ' ').replace(/…/g, '...')
+    .replace(/\bSt\. (?=[A-Z])/g, 'Saint ') // St. Elizabeth: a parish (as in make_voice.py)
     .replace(/(\d)\s*\+\s*(\d)/g, '$1 plus $2').replace(/(\d)\s*[−–-]\s*(\d)/g, '$1 minus $2')
     .replace(/(\d)\s*[×x]\s*(\d)/g, '$1 times $2').replace(/(\d)\s*÷\s*(\d)/g, '$1 divided by $2')
     .replace(/\s=\s/g, ' equals ').replace(/(\d),(\d{3})/g, '$1$2')
