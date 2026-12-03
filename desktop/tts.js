@@ -18,6 +18,7 @@ const E2M = [
   ['e', 'A'], ['r', 'ɹ'], ['x', 'k'], ['ç', 'k'], ['ɐ', 'ə'], ['ɬ', 'l'], ['ʲ', ''],
 ];
 const LEXICON = {
+  lathan: 'lˈAθən', // children's names, said the way the family says them (as in tools/voice/make_voice.py)
   ow: 'ˈW', kiko: 'kˈikO', ackee: 'ˈæki', callaloo: 'kˈæləlˌu', jamaica: 'ʤəmˈAkə', patois: 'pˈætwɑ', maths: 'mˈæθs',
   zed: 'zˈɛd', 'yo-yo': 'jˈOjˌO', ochi: 'ˈOʧi',
 };
