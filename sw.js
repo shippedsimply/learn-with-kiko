@@ -1,7 +1,8 @@
-// Learn with Kiko offline support. Version c3e9e9fc0a
-const CACHE = 'kiko-c3e9e9fc0a';
+// Learn with Kiko offline support. Version e5e3c532c0
+const CACHE = 'kiko-e5e3c532c0';
 const SHELL = ["./","index.html","manifest.webmanifest","manifest-ios.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/icon-maskable-512.png"];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+// (fresh from the website, not the browser's own copy: a new version must never keep an old page for offline use)
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 // Kiko's voice packs are named by their content, so they live in their own cache that outlasts updates: an update
 // only downloads the packs that changed (the app lets go of packs the new list no longer has).
 const VOICE = 'kiko-voice';
