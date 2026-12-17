@@ -1,5 +1,5 @@
-// Learn with Kiko offline support. Version 93f1c5e65d
-const CACHE = 'kiko-93f1c5e65d';
+// Learn with Kiko offline support. Version 36de997c5b
+const CACHE = 'kiko-36de997c5b';
 const SHELL = ["./","index.html","manifest.webmanifest","manifest-ios.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/icon-maskable-512.png"];
 // (fresh from the website, not the browser's own copy: a new version must never keep an old page for offline use)
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
@@ -17,6 +17,8 @@ self.addEventListener('fetch', (e) => {
   }
   const url = new URL(req.url);
   if (url.searchParams.has('fresh')) return; // the app asked for the newest copy: straight from the website
+  if (url.pathname.includes('/tts/')) return; // the voice model: its worker keeps its own copy (no second copy here)
+  if (url.pathname.includes('/api/')) return; // family sync: always live
   if (url.pathname.includes('/voice/') && url.pathname.endsWith('.mp3')) {
     e.respondWith(caches.open(VOICE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
