@@ -1,0 +1,17 @@
+// Cloudflare: the Kiko site (its files) plus the family sync (/api/*, cloud/worker.js) and its database.
+// Deployed by Cloudflare Workers Builds from this repo on every push (deploy command: npx wrangler deploy).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "learn-with-kiko",
+  "main": "cloud/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kiko", "database_id": "a960b404-af1f-421d-9eba-265d339fd40a" }
+  ],
+  "observability": { "enabled": true }
+}
