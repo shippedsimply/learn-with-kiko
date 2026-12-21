@@ -1,5 +1,5 @@
-// Learn with Kiko offline support. Version 1975a42217
-const CACHE = 'kiko-1975a42217';
+// Learn with Kiko offline support. Version 424092154f
+const CACHE = 'kiko-424092154f';
 const SHELL = ["./","index.html","manifest.webmanifest","manifest-ios.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/icon-maskable-512.png"];
 // (fresh from the website, not the browser's own copy: a new version must never keep an old page for offline use)
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
